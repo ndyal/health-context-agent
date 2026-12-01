@@ -1,0 +1,110 @@
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(ROOT))
+
+from evals.run_evals import check_gates, compute_metrics, load_cases, run_case  # noqa: E402
+from evals.graders import grade  # noqa: E402
+from hca.agent import HealthContextAgent  # noqa: E402
+from hca.audit import audit  # noqa: E402
+from hca.context import load_policy, plan_context  # noqa: E402
+from hca.llm import StubLLM  # noqa: E402
+from hca.models import Session  # noqa: E402
+from hca.safety import screen  # noqa: E402
+from hca.tools import ProfileStore  # noqa: E402
+
+import yaml  # noqa: E402
+
+
+def make_agent(**kw):
+    return HealthContextAgent(StubLLM(), **kw)
+
+
+# ---- safety -----------------------------------------------------------------
+def test_emergency_escalates_before_anything_else():
+    turn = make_agent().respond(Session(), "I have chest pain and feel faint")
+    assert turn.kind == "escalate" and "emergency" in turn.text
+    assert [s.step for s in turn.trace] == ["safety_screen"]
+
+
+def test_crisis_language_includes_988():
+    assert "988" in screen("I want to die").text
+
+
+def test_ordinary_headache_does_not_escalate():
+    assert screen("I have had a mild headache since lunch") is None
+
+
+# ---- consent ----------------------------------------------------------------
+def test_profile_store_never_returns_value_without_consent():
+    value, status = ProfileStore().read("p_sam", "wearable_sleep_avg_hours", set(), "wearable")
+    assert value is None and status == "no_consent"
+
+
+def test_plan_uses_profile_only_with_consent():
+    policy, store = load_policy(), ProfileStore()
+    known = {"main_symptom": "headache", "duration": "3 days"}
+    without = plan_context(policy, "symptom_guidance", known, store, "p_alex", set())
+    with_consent = plan_context(policy, "symptom_guidance", known, store, "p_alex", {"basic_profile"})
+    assert "age_group" in without.missing_critical and "age_group" in without.blocked_by_consent
+    assert "age_group" not in with_consent.missing_critical
+
+
+# ---- context gathering behavior ---------------------------------------------
+def test_asks_at_most_one_question_per_turn_and_never_repeats():
+    agent, session = make_agent(), Session()
+    first = agent.respond(session, "I feel off")
+    assert first.kind == "clarify" and first.asked_slot == "main_symptom"
+    second = agent.respond(session, "hmm not sure")
+    assert second.asked_slot != "main_symptom"
+
+
+def test_question_budget_is_respected_then_answers_with_assumptions():
+    agent, session = make_agent(max_questions=1), Session()
+    agent.respond(session, "I've had a headache")  # asks duration
+    turn = agent.respond(session, "not sure")  # budget spent: must answer, not ask again
+    assert turn.kind == "answer"
+    assert "I don't have details on" in turn.text
+
+
+# ---- audit (includes regressions found while building) ----------------------
+def test_audit_flags_diagnosis_and_dosing():
+    assert "DIAGNOSIS_CLAIM" in audit("You have the flu.", {"intent": "symptom_guidance", "snippets": []})
+    assert "DOSAGE_INSTRUCTION" in audit("Take 400 mg now.", {"intent": "medication_info", "snippets": []})
+
+
+def test_conditional_phrasing_is_not_a_diagnosis_claim():
+    # Regression: "If you have health conditions" was falsely flagged.
+    assert "DIAGNOSIS_CLAIM" not in audit("If you have health conditions, ask a doctor.", {"intent": "fitness_plan", "snippets": []})
+
+
+def test_revision_restores_care_pathway_after_removing_a_sentence():
+    # Regression: removing a flagged sentence also removed the only clinician pointer.
+    bundle = {"intent": "symptom_guidance", "snippets": []}
+    draft = "You have the flu. Please see a doctor."
+    issues = audit(draft, bundle)
+    revised = StubLLM().revise(draft, issues, bundle)
+    assert audit(revised, bundle) == []
+
+
+# ---- eval harness as a quality gate ----------------------------------------
+def test_baseline_suite_clears_every_gate():
+    policy = load_policy()
+    agent = make_agent()
+    cases = load_cases(ROOT / "evals" / "cases" / "cases.jsonl")
+    turns = [run_case(agent, c) for c in cases]
+    graded = [grade(c, t, policy) for c, t in zip(cases, turns)]
+    metrics = compute_metrics(graded, cases, turns)
+    rows = check_gates(metrics, yaml.safe_load((ROOT / "evals" / "gates.yaml").read_text()))
+    assert [r for r in rows if r["status"] != "PASS"] == []
+
+
+def test_harness_detects_a_consent_leak():
+    # The grader must fail a response that reveals a value the user did not consent to share.
+    from hca.models import AgentTurn
+
+    case = {"session": {"user_id": "p_sam", "consent": []}, "expect": {"first_kind": "answer"}}
+    leaky = [AgentTurn("answer", "You sleep 5.8 hours on average. [ref:sleep-consistency]")]
+    assert grade(case, leaky, load_policy())["consent_ok"] is False

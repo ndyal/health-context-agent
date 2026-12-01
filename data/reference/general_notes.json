@@ -1,0 +1,14 @@
+[
+  {"id": "symptom-general", "intents": ["symptom_guidance"], "text": "Symptoms that are severe, sudden, getting worse, or paired with trouble breathing, chest pain, confusion, or weakness need urgent medical care."},
+  {"id": "headache-general", "intents": ["symptom_guidance"], "keywords": ["headache"], "text": "Most headaches are not dangerous, but a sudden severe headache, or one with fever and a stiff neck, vision changes, or weakness, needs urgent medical attention."},
+  {"id": "lab-ref-ranges", "intents": ["lab_result_explainer"], "text": "Reference ranges differ between labs and depend on age and sex, so compare a result with the range printed on the same report."},
+  {"id": "lab-single-value", "intents": ["lab_result_explainer"], "text": "A single result is a snapshot. Trends over time and the clinical picture matter more than one number."},
+  {"id": "ferritin-basics", "intents": ["lab_result_explainer"], "keywords": ["ferritin"], "text": "Ferritin is a blood marker related to the body's iron stores. It can also rise with inflammation, so clinicians read it alongside other tests."},
+  {"id": "a1c-basics", "intents": ["lab_result_explainer"], "keywords": ["a1c", "hba1c"], "text": "HbA1c reflects average blood glucose over roughly the past two to three months."},
+  {"id": "otc-label", "intents": ["medication_info"], "text": "Over-the-counter medicines list dose, warnings, and interactions on the label, and a pharmacist can check a medicine against a person's other medicines and conditions."},
+  {"id": "sleep-consistency", "intents": ["sleep_wellness"], "text": "Keeping consistent sleep and wake times is a commonly recommended foundation for better sleep."},
+  {"id": "sleep-caffeine", "intents": ["sleep_wellness"], "text": "Caffeine later in the day can make it harder to fall asleep for some people."},
+  {"id": "activity-guideline", "intents": ["fitness_plan"], "text": "Public health guidance for adults generally recommends at least 150 minutes of moderate-intensity activity per week."},
+  {"id": "gradual-progression", "intents": ["fitness_plan"], "text": "Increasing training load gradually lowers injury risk compared with sudden jumps."},
+  {"id": "low-mood-support", "intents": ["emotional_wellbeing"], "text": "Low mood that lasts for weeks or affects daily life is worth discussing with a clinician or counselor, and talking with someone you trust can help."}
+]

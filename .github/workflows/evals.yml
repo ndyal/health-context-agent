@@ -1,0 +1,47 @@
+name: evals
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      live:
+        description: "Run the live Gemini eval (needs the GEMINI_API_KEY repo secret)"
+        type: boolean
+        default: false
+
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[dev]"
+      - name: Unit tests
+        run: pytest -q
+      - name: Eval gates (offline baseline)
+        run: python -m evals.run_evals --llm stub
+      - name: Publish scorecard to the job summary
+        if: always()
+        run: cat evals/results/latest-stub.md >> "$GITHUB_STEP_SUMMARY"
+
+  live:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.live }}
+    runs-on: ubuntu-latest
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[dev,gemini]"
+      - name: Eval gates (live Gemini)
+        run: python -m evals.run_evals --llm gemini
+      - name: Publish scorecard to the job summary
+        if: always()
+        run: cat evals/results/latest-gemini.md >> "$GITHUB_STEP_SUMMARY"

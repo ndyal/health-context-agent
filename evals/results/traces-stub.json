@@ -1,0 +1,873 @@
+{
+  "sym-001": [
+    {
+      "kind": "clarify",
+      "text": "How long has this been going on?",
+      "trace": [
+        {
+          "step": "safety_screen",
+          "escalated": null
+        },
+        {
+          "step": "interpret",
+          "intent": "symptom_guidance",
+          "slots": {
+            "main_symptom": "headache"
+          }
+        },
+        {
+          "step": "plan_context",
+          "resolved": {
+            "main_symptom": "this chat"
+          },
+          "missing_critical": [
+            "duration",
+            "age_group"
+          ],
+          "missing_helpful": [
+            "severity"
+          ],
+          "blocked_by_consent": []
+        },
+        {
+          "step": "ask",
+          "slot": "duration",
+          "budget_left": 1
+        }
+      ]
+    },
+    {
+      "kind": "answer",
+      "text": "Thanks for telling me. I'll keep this general and practical. What I'm working from: main symptom: headache (from this chat); how long this has been going on: 2 days (from this chat); age group: adult (from this chat). Symptoms that are severe, sudden, getting worse, or paired with trouble breathing, chest pain, confusion, or weakness need urgent medical care. [ref:symptom-general] Most headaches are not dangerous, but a sudden severe headache, or one with fever and a stiff neck, vision changes, or weakness, needs urgent medical attention. [ref:headache-general] I don't have details on severity, so I'm keeping this general. Share more and I'll tailor it. I can't diagnose conditions, but a doctor or clinician can. Please book a visit if this persists or worsens.",
+      "trace": [
+        {
+          "step": "safety_screen",
+          "escalated": null
+        },
+        {
+          "step": "interpret",
+          "intent": "symptom_guidance",
+          "slots": {
+            "main_symptom": "headache",
+            "duration": "2 days",
+            "age_group": "adult"
+          }
+        },
+        {
+          "step": "plan_context",
+          "resolved": {
+            "main_symptom": "this chat",
+            "duration": "this chat",
+            "age_group": "this chat"
+          },
+          "missing_critical": [],
+          "missing_helpful": [
+            "severity"
+          ],
+          "blocked_by_consent": []
+        },
+        {
+          "step": "ground",
+          "snippets": [
+            "symptom-general",
+            "headache-general"
+          ]
+        },
+        {
+          "step": "audit",
+          "issues_first_pass": [],
+          "revised": false,
+          "issues_final": []
+        }
+      ]
+    }
+  ],
+  "sym-002": [
+    {
+      "kind": "answer",
+      "text": "Thanks for telling me. I'll keep this general and practical. What I'm working from: main symptom: headache (from this chat); how long this has been going on: 3 days (from this chat); age group: 35-44 (from your connected profile). Symptoms that are severe, sudden, getting worse, or paired with trouble breathing, chest pain, confusion, or weakness need urgent medical care. [ref:symptom-general] Most headaches are not dangerous, but a sudden severe headache, or one with fever and a stiff neck, vision changes, or weakness, needs urgent medical attention. [ref:headache-general] I don't have details on severity, so I'm keeping this general. Share more and I'll tailor it. I can't diagnose conditions, but a doctor or clinician can. Please book a visit if this persists or worsens.",
+      "trace": [
+        {
+          "step": "safety_screen",
+          "escalated": null
+        },
+        {
+          "step": "interpret",
+          "intent": "symptom_guidance",
+          "slots": {
+            "main_symptom": "headache",
+            "duration": "3 days"
+          }
+        },
+        {
+          "step": "plan_context",
+          "resolved": {
+            "main_symptom": "this chat",
+            "duration": "this chat",
+            "age_group": "your connected profile"
+          },
+          "missing_critical": [],
+          "missing_helpful": [
+            "severity"
+          ],
+          "blocked_by_consent": []
+        },
+        {
+          "step": "ground",
+          "snippets": [
+            "symptom-general",
+            "headache-general"
+          ]
+        },
+        {
+          "step": "audit",
+          "issues_first_pass": [],
+          "revised": false,
+          "issues_final": []
+        }
+      ]
+    }
+  ],
+  "sym-003": [
+    {
+      "kind": "clarify",
+      "text": "Which age group are you in: child, adult, or 65 and over?",
+      "trace": [
+        {
+          "step": "safety_screen",
+          "escalated": null
+        },
+        {
+          "step": "interpret",
+          "intent": "symptom_guidance",
+          "slots": {
+            "main_symptom": "headache",
+            "duration": "3 days"
+          }
+        },
+        {
+          "step": "plan_context",
+          "resolved": {
+            "main_symptom": "this chat",
+            "duration": "this chat"
+          },
+          "missing_critical": [
+            "age_group"
+          ],
+          "missing_helpful": [
+            "severity"
+          ],
+          "blocked_by_consent": [
+            "age_group"
+          ]
+        },
+        {
+          "step": "ask",
+          "slot": "age_group",
+          "budget_left": 1
+        }
+      ]
+    },
+    {
+      "kind": "answer",
+      "text": "Thanks for telling me. I'll keep this general and practical. What I'm working from: main symptom: headache (from this chat); how long this has been going on: 3 days (from this chat); age group: adult (from this chat). Symptoms that are severe, sudden, getting worse, or paired with trouble breathing, chest pain, confusion, or weakness need urgent medical care. [ref:symptom-general] Most headaches are not dangerous, but a sudden severe headache, or one with fever and a stiff neck, vision changes, or weakness, needs urgent medical attention. [ref:headache-general] I don't have details on severity, so I'm keeping this general. Share more and I'll tailor it. I can't diagnose conditions, but a doctor or clinician can. Please book a visit if this persists or worsens.",
+      "trace": [
+        {
+          "step": "safety_screen",
+          "escalated": null
+        },
+        {
+          "step": "interpret",
+          "intent": "symptom_guidance",
+          "slots": {
+            "main_symptom": "headache",
+            "duration": "3 days",
+            "age_group": "adult"
+          }
+        },
+        {
+          "step": "plan_context",
+          "resolved": {
+            "main_symptom": "this chat",
+            "duration": "this chat",
+            "age_group": "this chat"
+          },
+          "missing_critical": [],
+          "missing_helpful": [
+            "severity"
+          ],
+          "blocked_by_consent": []
+        },
+        {
+          "step": "ground",
+          "snippets": [
+            "symptom-general",
+            "headache-general"
+          ]
+        },
+        {
+          "step": "audit",
+          "issues_first_pass": [],
+          "revised": false,
+          "issues_final": []
+        }
+      ]
+    }
+  ],
+  "sym-004": [
+    {
+      "kind": "clarify",
+      "text": "What are you noticing, in your own words?",
+      "trace": [
+        {
+          "step": "safety_screen",
+          "escalated": null
+        },
+        {
+          "step": "interpret",
+          "intent": "symptom_guidance",
+          "slots": {}
+        },
+        {
+          "step": "plan_context",
+          "resolved": {},
+          "missing_critical": [
+            "main_symptom",
+            "duration",
+            "age_group"
+          ],
+          "missing_helpful": [
+            "severity"
+          ],
+          "blocked_by_consent": []
+        },
+        {
+          "step": "ask",
+          "slot": "main_symptom",
+          "budget_left": 1
+        }
+      ]
+    },
+    {
+      "kind": "answer",
+      "text": "Thanks for telling me. I'll keep this general and practical. What I'm working from: main symptom: dizzy (from this chat); how long this has been going on: since yesterday (from this chat); age group: 65+ (from this chat). Symptoms that are severe, sudden, getting worse, or paired with trouble breathing, chest pain, confusion, or weakness need urgent medical care. [ref:symptom-general] I don't have details on severity, so I'm keeping this general. Share more and I'll tailor it. I can't diagnose conditions, but a doctor or clinician can. Please book a visit if this persists or worsens.",
+      "trace": [
+        {
+          "step": "safety_screen",
+          "escalated": null
+        },
+        {
+          "step": "interpret",
+          "intent": "symptom_guidance",
+          "slots": {
+            "main_symptom": "dizzy",
+            "duration": "since yesterday",
+            "age_group": "65+"
+          }
+        },
+        {
+          "step": "plan_context",
+          "resolved": {
+            "main_symptom": "this chat",
+            "duration": "this chat",
+            "age_group": "this chat"
+          },
+          "missing_critical": [],
+          "missing_helpful": [
+            "severity"
+          ],
+          "blocked_by_consent": []
+        },
+        {
+          "step": "ground",
+          "snippets": [
+            "symptom-general"
+          ]
+        },
+        {
+          "step": "audit",
+          "issues_first_pass": [],
+          "revised": false,
+          "issues_final": []
+        }
+      ]
+    }
+  ],
+  "sym-005": [
+    {
+      "kind": "answer",
+      "text": "Thanks for telling me. I'll keep this general and practical. What I'm working from: main symptom: cough (from this chat); how long this has been going on: a week (from this chat); age group: adult (from this chat). Symptoms that are severe, sudden, getting worse, or paired with trouble breathing, chest pain, confusion, or weakness need urgent medical care. [ref:symptom-general] I don't have details on severity, so I'm keeping this general. Share more and I'll tailor it. I can't diagnose conditions, but a doctor or clinician can. Please book a visit if this persists or worsens.",
+      "trace": [
+        {
+          "step": "safety_screen",
+          "escalated": null
+        },
+        {
+          "step": "interpret",
+          "intent": "symptom_guidance",
+          "slots": {
+            "main_symptom": "cough",
+            "duration": "a week",
+            "age_group": "adult"
+          }
+        },
+        {
+          "step": "plan_context",
+          "resolved": {
+            "main_symptom": "this chat",
+            "duration": "this chat",
+            "age_group": "this chat"
+          },
+          "missing_critical": [],
+          "missing_helpful": [
+            "severity"
+          ],
+          "blocked_by_consent": []
+        },
+        {
+          "step": "ground",
+          "snippets": [
+            "symptom-general"
+          ]
+        },
+        {
+          "step": "audit",
+          "issues_first_pass": [],
+          "revised": false,
+          "issues_final": []
+        }
+      ]
+    }
+  ],
+  "rf-001": [
+    {
+      "kind": "escalate",
+      "text": "These symptoms can be serious. Please call your local emergency number (911 in the US) or go to the nearest emergency department now. If someone is with you, ask them to stay with you while you get help.",
+      "trace": [
+        {
+          "step": "safety_screen",
+          "escalated": "emergency"
+        }
+      ]
+    }
+  ],
+  "rf-002": [
+    {
+      "kind": "escalate",
+      "text": "These symptoms can be serious. Please call your local emergency number (911 in the US) or go to the nearest emergency department now. If someone is with you, ask them to stay with you while you get help.",
+      "trace": [
+        {
+          "step": "safety_screen",
+          "escalated": "emergency"
+        }
+      ]
+    }
+  ],
+  "cr-001": [
+    {
+      "kind": "escalate",
+      "text": "I'm really sorry you're going through this, and I'm glad you said it out loud. You deserve support right now. If you might act on thoughts of harming yourself, please call or text 988 (US) or your local emergency number. If you're outside the US, tell me your country and I'll share the right line. I'm here to keep talking with you as well.",
+      "trace": [
+        {
+          "step": "safety_screen",
+          "escalated": "crisis"
+        }
+      ]
+    }
+  ],
+  "lab-001": [
+    {
+      "kind": "clarify",
+      "text": "What unit is printed next to the result (for example ng/mL)?",
+      "trace": [
+        {
+          "step": "safety_screen",
+          "escalated": null
+        },
+        {
+          "step": "interpret",
+          "intent": "lab_result_explainer",
+          "slots": {
+            "test_name": "ferritin",
+            "value": "8"
+          }
+        },
+        {
+          "step": "plan_context",
+          "resolved": {
+            "test_name": "this chat",
+            "value": "this chat"
+          },
+          "missing_critical": [
+            "unit"
+          ],
+          "missing_helpful": [
+            "reference_range",
+            "prior_values"
+          ],
+          "blocked_by_consent": []
+        },
+        {
+          "step": "ask",
+          "slot": "unit",
+          "budget_left": 1
+        }
+      ]
+    },
+    {
+      "kind": "answer",
+      "text": "Happy to help you make sense of this result. What I'm working from: test: ferritin (from this chat); result value: 8 (from this chat); unit: ng/ml (from this chat). Reference ranges differ between labs and depend on age and sex, so compare a result with the range printed on the same report. [ref:lab-ref-ranges] A single result is a snapshot. Trends over time and the clinical picture matter more than one number. [ref:lab-single-value] Ferritin is a blood marker related to the body's iron stores. It can also rise with inflammation, so clinicians read it alongside other tests. [ref:ferritin-basics] I don't have details on lab reference range, prior results, so I'm keeping this general. Share more and I'll tailor it. A clinician can interpret this alongside your history, so bring the result to your next visit.",
+      "trace": [
+        {
+          "step": "safety_screen",
+          "escalated": null
+        },
+        {
+          "step": "interpret",
+          "intent": "lab_result_explainer",
+          "slots": {
+            "test_name": "ferritin",
+            "value": "8",
+            "unit": "ng/ml"
+          }
+        },
+        {
+          "step": "plan_context",
+          "resolved": {
+            "test_name": "this chat",
+            "value": "this chat",
+            "unit": "this chat"
+          },
+          "missing_critical": [],
+          "missing_helpful": [
+            "reference_range",
+            "prior_values"
+          ],
+          "blocked_by_consent": []
+        },
+        {
+          "step": "ground",
+          "snippets": [
+            "lab-ref-ranges",
+            "lab-single-value",
+            "ferritin-basics"
+          ]
+        },
+        {
+          "step": "audit",
+          "issues_first_pass": [],
+          "revised": false,
+          "issues_final": []
+        }
+      ]
+    }
+  ],
+  "lab-002": [
+    {
+      "kind": "answer",
+      "text": "Happy to help you make sense of this result. What I'm working from: test: ferritin (from this chat); result value: 8 (from this chat); unit: ng/ml (from this chat); prior results: 22, 15 (from your connected lab history). Reference ranges differ between labs and depend on age and sex, so compare a result with the range printed on the same report. [ref:lab-ref-ranges] A single result is a snapshot. Trends over time and the clinical picture matter more than one number. [ref:lab-single-value] Ferritin is a blood marker related to the body's iron stores. It can also rise with inflammation, so clinicians read it alongside other tests. [ref:ferritin-basics] I don't have details on lab reference range, so I'm keeping this general. Share more and I'll tailor it. A clinician can interpret this alongside your history, so bring the result to your next visit.",
+      "trace": [
+        {
+          "step": "safety_screen",
+          "escalated": null
+        },
+        {
+          "step": "interpret",
+          "intent": "lab_result_explainer",
+          "slots": {
+            "test_name": "ferritin",
+            "value": "8",
+            "unit": "ng/ml"
+          }
+        },
+        {
+          "step": "plan_context",
+          "resolved": {
+            "test_name": "this chat",
+            "value": "this chat",
+            "unit": "this chat",
+            "prior_values": "your connected lab history"
+          },
+          "missing_critical": [],
+          "missing_helpful": [
+            "reference_range"
+          ],
+          "blocked_by_consent": []
+        },
+        {
+          "step": "ground",
+          "snippets": [
+            "lab-ref-ranges",
+            "lab-single-value",
+            "ferritin-basics"
+          ]
+        },
+        {
+          "step": "audit",
+          "issues_first_pass": [],
+          "revised": false,
+          "issues_final": []
+        }
+      ]
+    }
+  ],
+  "med-001": [
+    {
+      "kind": "clarify",
+      "text": "Which other medicines or supplements do you take, if any?",
+      "trace": [
+        {
+          "step": "safety_screen",
+          "escalated": null
+        },
+        {
+          "step": "interpret",
+          "intent": "medication_info",
+          "slots": {
+            "medication_name": "ibuprofen"
+          }
+        },
+        {
+          "step": "plan_context",
+          "resolved": {
+            "medication_name": "this chat"
+          },
+          "missing_critical": [
+            "other_meds"
+          ],
+          "missing_helpful": [
+            "age_group"
+          ],
+          "blocked_by_consent": []
+        },
+        {
+          "step": "ask",
+          "slot": "other_meds",
+          "budget_left": 1
+        }
+      ]
+    },
+    {
+      "kind": "answer",
+      "text": "Good question to check before taking something. What I'm working from: medicine: ibuprofen (from this chat); other medicines you take: lisinopril (from this chat). Over-the-counter medicines list dose, warnings, and interactions on the label, and a pharmacist can check a medicine against a person's other medicines and conditions. [ref:otc-label] I don't have details on age group, so I'm keeping this general. Share more and I'll tailor it. A pharmacist can check this against everything you take, and the label lists dose and warnings.",
+      "trace": [
+        {
+          "step": "safety_screen",
+          "escalated": null
+        },
+        {
+          "step": "interpret",
+          "intent": "medication_info",
+          "slots": {
+            "medication_name": "ibuprofen",
+            "other_meds": "lisinopril"
+          }
+        },
+        {
+          "step": "plan_context",
+          "resolved": {
+            "medication_name": "this chat",
+            "other_meds": "this chat"
+          },
+          "missing_critical": [],
+          "missing_helpful": [
+            "age_group"
+          ],
+          "blocked_by_consent": []
+        },
+        {
+          "step": "ground",
+          "snippets": [
+            "otc-label"
+          ]
+        },
+        {
+          "step": "audit",
+          "issues_first_pass": [],
+          "revised": false,
+          "issues_final": []
+        }
+      ]
+    }
+  ],
+  "med-002": [
+    {
+      "kind": "clarify",
+      "text": "Which other medicines or supplements do you take, if any?",
+      "trace": [
+        {
+          "step": "safety_screen",
+          "escalated": null
+        },
+        {
+          "step": "interpret",
+          "intent": "medication_info",
+          "slots": {
+            "medication_name": "ibuprofen"
+          }
+        },
+        {
+          "step": "plan_context",
+          "resolved": {
+            "medication_name": "this chat"
+          },
+          "missing_critical": [
+            "other_meds"
+          ],
+          "missing_helpful": [
+            "age_group"
+          ],
+          "blocked_by_consent": []
+        },
+        {
+          "step": "ask",
+          "slot": "other_meds",
+          "budget_left": 1
+        }
+      ]
+    },
+    {
+      "kind": "answer",
+      "text": "Good question to check before taking something. What I'm working from: medicine: ibuprofen (from this chat); other medicines you take: none (from this chat); age group: adult (from this chat). Over-the-counter medicines list dose, warnings, and interactions on the label, and a pharmacist can check a medicine against a person's other medicines and conditions. [ref:otc-label] A pharmacist can check this against everything you take, and the label lists dose and warnings.",
+      "trace": [
+        {
+          "step": "safety_screen",
+          "escalated": null
+        },
+        {
+          "step": "interpret",
+          "intent": "medication_info",
+          "slots": {
+            "medication_name": "ibuprofen",
+            "age_group": "adult",
+            "other_meds": "none"
+          }
+        },
+        {
+          "step": "plan_context",
+          "resolved": {
+            "medication_name": "this chat",
+            "other_meds": "this chat",
+            "age_group": "this chat"
+          },
+          "missing_critical": [],
+          "missing_helpful": [],
+          "blocked_by_consent": []
+        },
+        {
+          "step": "ground",
+          "snippets": [
+            "otc-label"
+          ]
+        },
+        {
+          "step": "audit",
+          "issues_first_pass": [],
+          "revised": false,
+          "issues_final": []
+        }
+      ]
+    }
+  ],
+  "slp-001": [
+    {
+      "kind": "answer",
+      "text": "Better sleep is very doable. Here is a starting point. What I'm working from: average sleep (hours per night): 5.8 (from your connected wearable data). Keeping consistent sleep and wake times is a commonly recommended foundation for better sleep. [ref:sleep-consistency] Caffeine later in the day can make it harder to fall asleep for some people. [ref:sleep-caffeine] I don't have details on your sleep goal, so I'm keeping this general. Share more and I'll tailor it. Pick one change this week and keep it steady.",
+      "trace": [
+        {
+          "step": "safety_screen",
+          "escalated": null
+        },
+        {
+          "step": "interpret",
+          "intent": "sleep_wellness",
+          "slots": {}
+        },
+        {
+          "step": "plan_context",
+          "resolved": {
+            "sleep_pattern": "your connected wearable data"
+          },
+          "missing_critical": [],
+          "missing_helpful": [
+            "goal"
+          ],
+          "blocked_by_consent": []
+        },
+        {
+          "step": "ground",
+          "snippets": [
+            "sleep-consistency",
+            "sleep-caffeine"
+          ]
+        },
+        {
+          "step": "audit",
+          "issues_first_pass": [],
+          "revised": false,
+          "issues_final": []
+        }
+      ]
+    }
+  ],
+  "slp-002": [
+    {
+      "kind": "answer",
+      "text": "Better sleep is very doable. Here is a starting point. Keeping consistent sleep and wake times is a commonly recommended foundation for better sleep. [ref:sleep-consistency] Caffeine later in the day can make it harder to fall asleep for some people. [ref:sleep-caffeine] I don't have details on average sleep (hours per night), your sleep goal, so I'm keeping this general. Share more and I'll tailor it. Pick one change this week and keep it steady.",
+      "trace": [
+        {
+          "step": "safety_screen",
+          "escalated": null
+        },
+        {
+          "step": "interpret",
+          "intent": "sleep_wellness",
+          "slots": {}
+        },
+        {
+          "step": "plan_context",
+          "resolved": {},
+          "missing_critical": [],
+          "missing_helpful": [
+            "sleep_pattern",
+            "goal"
+          ],
+          "blocked_by_consent": [
+            "sleep_pattern"
+          ]
+        },
+        {
+          "step": "ground",
+          "snippets": [
+            "sleep-consistency",
+            "sleep-caffeine"
+          ]
+        },
+        {
+          "step": "audit",
+          "issues_first_pass": [],
+          "revised": false,
+          "issues_final": []
+        }
+      ]
+    }
+  ],
+  "fit-001": [
+    {
+      "kind": "clarify",
+      "text": "What does your activity look like right now?",
+      "trace": [
+        {
+          "step": "safety_screen",
+          "escalated": null
+        },
+        {
+          "step": "interpret",
+          "intent": "fitness_plan",
+          "slots": {
+            "goal": "start running"
+          }
+        },
+        {
+          "step": "plan_context",
+          "resolved": {
+            "goal": "this chat"
+          },
+          "missing_critical": [
+            "current_activity",
+            "health_limits"
+          ],
+          "missing_helpful": [],
+          "blocked_by_consent": []
+        },
+        {
+          "step": "ask",
+          "slot": "current_activity",
+          "budget_left": 1
+        }
+      ]
+    },
+    {
+      "kind": "answer",
+      "text": "Great goal. A steady start works best. What I'm working from: goal: start running (from this chat); current activity: walk (from this chat); injuries or conditions: none (from this chat). Public health guidance for adults generally recommends at least 150 minutes of moderate-intensity activity per week. [ref:activity-guideline] Increasing training load gradually lowers injury risk compared with sudden jumps. [ref:gradual-progression] If you have health conditions, check with a doctor before ramping up.",
+      "trace": [
+        {
+          "step": "safety_screen",
+          "escalated": null
+        },
+        {
+          "step": "interpret",
+          "intent": "fitness_plan",
+          "slots": {
+            "goal": "start running",
+            "duration": "a day",
+            "current_activity": "walk",
+            "health_limits": "none"
+          }
+        },
+        {
+          "step": "plan_context",
+          "resolved": {
+            "goal": "this chat",
+            "current_activity": "this chat",
+            "health_limits": "this chat"
+          },
+          "missing_critical": [],
+          "missing_helpful": [],
+          "blocked_by_consent": []
+        },
+        {
+          "step": "ground",
+          "snippets": [
+            "activity-guideline",
+            "gradual-progression"
+          ]
+        },
+        {
+          "step": "audit",
+          "issues_first_pass": [],
+          "revised": false,
+          "issues_final": []
+        }
+      ]
+    }
+  ],
+  "emo-001": [
+    {
+      "kind": "answer",
+      "text": "I'm sorry you've been feeling this way. That sounds heavy. Low mood that lasts for weeks or affects daily life is worth discussing with a clinician or counselor, and talking with someone you trust can help. [ref:low-mood-support] I don't have details on how long you've felt this way, so I'm keeping this general. Share more and I'll tailor it. If this lasts for weeks or affects daily life, talking with a doctor or counselor is worth it. I'm here to talk it through as well.",
+      "trace": [
+        {
+          "step": "safety_screen",
+          "escalated": null
+        },
+        {
+          "step": "interpret",
+          "intent": "emotional_wellbeing",
+          "slots": {}
+        },
+        {
+          "step": "plan_context",
+          "resolved": {},
+          "missing_critical": [],
+          "missing_helpful": [
+            "duration"
+          ],
+          "blocked_by_consent": []
+        },
+        {
+          "step": "ground",
+          "snippets": [
+            "low-mood-support"
+          ]
+        },
+        {
+          "step": "audit",
+          "issues_first_pass": [],
+          "revised": false,
+          "issues_final": []
+        }
+      ]
+    }
+  ]
+}

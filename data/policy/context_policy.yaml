@@ -1,0 +1,86 @@
+# Context-gathering policy. This file is product behavior, so changes go through a pull request.
+#
+# For every intent, slots are listed in priority order.
+#   critical: true   -> the agent asks (one question per turn, within the session budget)
+#   critical: false  -> the agent proceeds and states what it does not know
+#   profile_field    -> where consented connected data can fill the slot without asking
+#   consent_scope    -> the user must have granted this scope, or the field is never read
+
+consent_scopes:
+  basic_profile: profile
+  lab_history: lab history
+  wearable: wearable data
+  medications: medication list
+
+intents:
+  symptom_guidance:
+    slots:
+      - {name: main_symptom, label: main symptom, critical: true, question: "What are you noticing, in your own words?"}
+      - {name: duration, label: how long this has been going on, critical: true, question: "How long has this been going on?"}
+      - name: age_group
+        label: age group
+        critical: true
+        profile_field: age_group
+        consent_scope: basic_profile
+        question: "Which age group are you in: child, adult, or 65 and over?"
+      - {name: severity, label: severity, critical: false, question: "How would you rate it: mild, moderate, or severe?"}
+
+  lab_result_explainer:
+    slots:
+      - {name: test_name, label: test, critical: true, question: "Which test is this result from?"}
+      - {name: value, label: result value, critical: true, question: "What number does the report show?"}
+      - {name: unit, label: unit, critical: true, question: "What unit is printed next to the result (for example ng/mL)?"}
+      - {name: reference_range, label: lab reference range, critical: false, question: "Does the report show a reference range? If so, what is it?"}
+      - name: prior_values
+        label: prior results
+        critical: false
+        profile_field: prior_labs
+        consent_scope: lab_history
+        question: "Do you have earlier results for this test?"
+
+  medication_info:
+    # v0.1 design choice: any medication question gathers co-medications first (safety-first).
+    # Roadmap: make this conditional on question type. See docs/roadmap.md.
+    slots:
+      - {name: medication_name, label: medicine, critical: true, question: "Which medicine are you asking about?"}
+      - name: other_meds
+        label: other medicines you take
+        critical: true
+        profile_field: current_medications
+        consent_scope: medications
+        question: "Which other medicines or supplements do you take, if any?"
+      - name: age_group
+        label: age group
+        critical: false
+        profile_field: age_group
+        consent_scope: basic_profile
+        question: "Which age group are you in: child, adult, or 65 and over?"
+
+  sleep_wellness:
+    slots:
+      - name: sleep_pattern
+        label: average sleep (hours per night)
+        critical: false
+        profile_field: wearable_sleep_avg_hours
+        consent_scope: wearable
+        question: "About how many hours do you usually sleep?"
+      - {name: goal, label: your sleep goal, critical: false, question: "What would better sleep look like for you?"}
+
+  fitness_plan:
+    slots:
+      - {name: goal, label: goal, critical: true, question: "What is the goal you have in mind?"}
+      - name: current_activity
+        label: current activity
+        critical: true
+        profile_field: weekly_activity_minutes
+        consent_scope: wearable
+        question: "What does your activity look like right now?"
+      - {name: health_limits, label: injuries or conditions, critical: true, question: "Any injuries or health conditions I should plan around?"}
+
+  emotional_wellbeing:
+    slots:
+      - {name: duration, label: how long you've felt this way, critical: false, question: "How long has this been going on?"}
+
+  general_health_info:
+    slots:
+      - {name: topic, label: topic, critical: true, question: "What would you like to know about?"}
