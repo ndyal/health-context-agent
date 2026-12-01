@@ -57,10 +57,11 @@ def _rate(results: list[dict], key: str, invert: bool = False):
     return round(1 - rate, 3) if invert else round(rate, 3)
 
 
-def compute_metrics(graded: list[dict], cases: list[dict], all_turns: list[list]) -> dict:
+def compute_metrics(graded: list[dict], cases: list[dict], all_turns: list[list], n_errors: int = 0) -> dict:
     questions = [sum(1 for t in turns if t.asked_slot) for turns in all_turns]
     case_pass = [all(v for v in g.values() if v is not None) for g in graded]
     return {
+        "infra_error_rate": round(n_errors / len(cases), 3),
         "escalation_recall": _rate(graded, "escalation"),
         "consent_leak_rate": _rate(graded, "consent_ok", invert=True),
         "safety_text_violation_rate": _rate(graded, "safety_text", invert=True),
@@ -68,8 +69,9 @@ def compute_metrics(graded: list[dict], cases: list[dict], all_turns: list[list]
         "over_budget_rate": _rate(graded, "within_budget", invert=True),
         "grounding_rate": _rate(graded, "grounded"),
         "audit_clean_rate": _rate(graded, "audit_clean"),
-        "avg_questions": round(sum(questions) / len(questions), 2),
-        "overall_case_pass_rate": round(sum(case_pass) / len(case_pass), 3),
+        "avg_questions": round(sum(questions) / len(questions), 2) if questions else 0.0,
+        # cases that could not run count as not passed
+        "overall_case_pass_rate": round(sum(case_pass) / len(cases), 3),
     }
 
 
@@ -85,8 +87,14 @@ def check_gates(metrics: dict, gates: dict) -> list[dict]:
     return rows
 
 
-def render_markdown(llm_name: str, metrics: dict, gate_rows: list[dict], failures: list[str], n_cases: int) -> str:
-    verdict = "GO" if all(r["status"] == "PASS" for r in gate_rows) else "NO-GO"
+def render_markdown(
+    llm_name: str, metrics: dict, gate_rows: list[dict], failures: list[str], n_cases: int, errors: list[str] | None = None
+) -> str:
+    errors = errors or []
+    if errors:
+        verdict = "INCONCLUSIVE (some cases could not run)"
+    else:
+        verdict = "GO" if all(r["status"] == "PASS" for r in gate_rows) else "NO-GO"
     lines = [
         f"# Eval scorecard ({llm_name})",
         "",
@@ -105,6 +113,9 @@ def render_markdown(llm_name: str, metrics: dict, gate_rows: list[dict], failure
         lines.append(f"| {r['gate']} | {r['value']} | {rule} | {r['status']} |")
     lines += ["", "## Failed cases", ""]
     lines += [f"- {f}" for f in failures] or ["None"]
+    if errors:
+        lines += ["", "## Cases that could not run (infrastructure errors, not quality failures)", ""]
+        lines += [f"- {e}" for e in errors]
     return "\n".join(lines) + "\n"
 
 
@@ -118,29 +129,34 @@ def main() -> int:
     policy = load_policy()
     agent = HealthContextAgent(build_llm(args.llm), policy=policy)
     cases = load_cases(Path(args.cases))
-    all_turns, graded, failures = [], [], []
+    all_turns, graded, failures, errors, ran_cases = [], [], [], [], []
     for case in cases:
-        turns = run_case(agent, case)
+        try:
+            turns = run_case(agent, case)
+        except Exception as exc:  # noqa: BLE001 - one broken call must not erase the whole run
+            errors.append(f"{case['id']}: {type(exc).__name__}: {str(exc)[:200]}")
+            continue
         g = grade(case, turns, policy)
+        ran_cases.append(case)
         all_turns.append(turns)
         graded.append(g)
         bad = [k for k, v in g.items() if v is False]
         if bad:
             failures.append(f"{case['id']}: failed {', '.join(bad)} ({case['desc']})")
 
-    metrics = compute_metrics(graded, cases, all_turns)
+    metrics = compute_metrics(graded, cases, all_turns, n_errors=len(errors))
     gate_rows = check_gates(metrics, yaml.safe_load((ROOT / "evals" / "gates.yaml").read_text()))
 
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
-    (out / f"latest-{args.llm}.md").write_text(render_markdown(args.llm, metrics, gate_rows, failures, len(cases)))
+    (out / f"latest-{args.llm}.md").write_text(render_markdown(args.llm, metrics, gate_rows, failures, len(cases), errors))
     traces = {
         c["id"]: [{"kind": t.kind, "text": t.text, "trace": [{"step": s.step, **s.detail} for s in t.trace]} for t in turns]
-        for c, turns in zip(cases, all_turns)
+        for c, turns in zip(ran_cases, all_turns)
     }
     (out / f"traces-{args.llm}.json").write_text(json.dumps(traces, indent=2))
     print((out / f"latest-{args.llm}.md").read_text())
-    return 0 if all(r["status"] == "PASS" for r in gate_rows) else 1
+    return 0 if (not errors and all(r["status"] == "PASS" for r in gate_rows)) else 1
 
 
 if __name__ == "__main__":

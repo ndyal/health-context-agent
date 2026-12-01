@@ -11,9 +11,15 @@ from __future__ import annotations
 import json
 import os
 import re
+import time
 from typing import Protocol
 
 from .models import Interpretation
+
+# Transient API errors are retried. Anything else (bad key, bad model name) fails fast.
+RETRYABLE_CODES = {429, 500, 502, 503, 504}
+MAX_ATTEMPTS = 5
+_sleep = time.sleep  # a module-level name so tests can skip the waiting
 
 
 class LLM(Protocol):
@@ -200,8 +206,20 @@ class GeminiLLM:
             temperature=0.2,
             response_mime_type="application/json" if as_json else None,
         )
-        response = self._client.models.generate_content(model=self._model, contents=prompt, config=config)
-        return response.text
+        last_error: Exception | None = None
+        for attempt in range(MAX_ATTEMPTS):
+            try:
+                response = self._client.models.generate_content(model=self._model, contents=prompt, config=config)
+            except Exception as exc:  # noqa: BLE001 - we re-raise anything that is not transient
+                if getattr(exc, "code", None) not in RETRYABLE_CODES:
+                    raise
+                last_error = exc
+                _sleep(min(2 ** (attempt + 1), 30))  # waits 2, 4, 8, 16 seconds between tries
+                continue
+            if response.text is None:
+                raise RuntimeError("Gemini returned an empty response (it may have been blocked)")
+            return response.text
+        raise last_error  # every attempt hit a transient error
 
     def interpret(self, message, history, known, pending_slot):
         from .context import load_policy

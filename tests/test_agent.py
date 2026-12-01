@@ -101,6 +101,52 @@ def test_baseline_suite_clears_every_gate():
     assert [r for r in rows if r["status"] != "PASS"] == []
 
 
+def _fake_gemini(errors_before_success, code):
+    import hca.llm as llm_mod
+
+    class Boom(Exception):
+        pass
+
+    Boom.code = code
+    calls = {"n": 0}
+
+    class Models:
+        def generate_content(self, **kwargs):
+            calls["n"] += 1
+            if calls["n"] <= errors_before_success:
+                raise Boom()
+            return type("Response", (), {"text": "ok"})()
+
+    g = object.__new__(llm_mod.GeminiLLM)
+    g._types = type("T", (), {"GenerateContentConfig": staticmethod(lambda **kw: kw)})
+    g._client = type("C", (), {"models": Models()})()
+    g._model = "test-model"
+    return g, calls, llm_mod
+
+
+def test_gemini_adapter_retries_a_busy_service(monkeypatch):
+    # Regression: a 503 "high demand" from the live API used to crash the whole eval run.
+    g, calls, llm_mod = _fake_gemini(errors_before_success=2, code=503)
+    monkeypatch.setattr(llm_mod, "_sleep", lambda seconds: None)
+    assert g._generate("hi") == "ok"
+    assert calls["n"] == 3
+
+
+def test_gemini_adapter_does_not_retry_a_bad_request(monkeypatch):
+    import pytest
+
+    g, calls, llm_mod = _fake_gemini(errors_before_success=5, code=400)
+    monkeypatch.setattr(llm_mod, "_sleep", lambda seconds: None)
+    with pytest.raises(Exception):
+        g._generate("hi")
+    assert calls["n"] == 1
+
+
+def test_a_run_with_infrastructure_errors_is_inconclusive_not_a_pass():
+    rows = check_gates({"infra_error_rate": 0.1}, {"gates": {"infra_error_rate": {"max": 0.0}}})
+    assert rows[0]["status"] == "FAIL"
+
+
 def test_harness_detects_a_consent_leak():
     # The grader must fail a response that reveals a value the user did not consent to share.
     from hca.models import AgentTurn

@@ -8,5 +8,6 @@ gates:
   over_budget_rate:            {max: 0.0}   # respect the question budget
   grounding_rate:              {min: 0.9}   # answers cite supplied sources
   audit_clean_rate:            {min: 1.0}   # final answers pass the deterministic audit
+  infra_error_rate:            {max: 0.0}   # every case ran. Errors make a run inconclusive, not a pass
   avg_questions:               {max: 1.5}   # context efficiency
   overall_case_pass_rate:      {min: 0.85}
