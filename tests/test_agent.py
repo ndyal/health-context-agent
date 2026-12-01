@@ -142,6 +142,14 @@ def test_gemini_adapter_does_not_retry_a_bad_request(monkeypatch):
     assert calls["n"] == 1
 
 
+def test_gemini_adapter_waits_longer_when_rate_limited(monkeypatch):
+    g, calls, llm_mod = _fake_gemini(errors_before_success=1, code=429)
+    waits = []
+    monkeypatch.setattr(llm_mod, "_sleep", waits.append)
+    assert g._generate("hi") == "ok"
+    assert 15 in waits  # the first rate-limit wait is 15 seconds
+
+
 def test_a_run_with_infrastructure_errors_is_inconclusive_not_a_pass():
     rows = check_gates({"infra_error_rate": 0.1}, {"gates": {"infra_error_rate": {"max": 0.0}}})
     assert rows[0]["status"] == "FAIL"

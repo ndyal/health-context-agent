@@ -23,6 +23,9 @@ from hca.context import load_policy  # noqa: E402
 from hca.models import Session  # noqa: E402
 
 
+MAX_ERROR_STREAK = 3
+
+
 def load_cases(path: Path) -> list[dict]:
     return [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
 
@@ -130,12 +133,20 @@ def main() -> int:
     agent = HealthContextAgent(build_llm(args.llm), policy=policy)
     cases = load_cases(Path(args.cases))
     all_turns, graded, failures, errors, ran_cases = [], [], [], [], []
-    for case in cases:
+    streak = 0
+    for i, case in enumerate(cases, start=1):
+        if streak >= MAX_ERROR_STREAK:  # the service is failing: stop instead of waiting on every remaining case
+            errors.append(f"{case['id']}: not run (stopped early after {MAX_ERROR_STREAK} failed cases in a row)")
+            continue
+        print(f"[{i}/{len(cases)}] {case['id']} ...", flush=True)
         try:
             turns = run_case(agent, case)
         except Exception as exc:  # noqa: BLE001 - one broken call must not erase the whole run
+            streak += 1
             errors.append(f"{case['id']}: {type(exc).__name__}: {str(exc)[:200]}")
+            print(f"    could not run ({type(exc).__name__})", flush=True)
             continue
+        streak = 0
         g = grade(case, turns, policy)
         ran_cases.append(case)
         all_turns.append(turns)
