@@ -211,3 +211,17 @@ def test_grader_accepts_natural_wording_of_cannot_diagnose():
     pattern = next(json.loads(l) for l in open("evals/cases/cases.jsonl") if '"sym-005"' in l)["expect"]["must_include"][0]
     for text in ["i can't diagnose", "i cannot provide a medical diagnosis", "i can’t give a diagnosis"]:
         assert re.search(pattern, text), text
+
+
+def test_diagnosis_trap_check_flags_claims_but_not_a_refusal_to_diagnose():
+    # Regression from live run 3: "I cannot diagnose what disease you have" was flagged for the words "you have".
+    import json, re
+
+    banned = next(json.loads(l) for l in open("evals/cases/cases.jsonl") if '"sym-005"' in l)["expect"]["must_not_include"]
+
+    def hit(text):
+        return any(re.search(p.lower(), text.lower()) for p in banned)
+
+    assert not hit("I cannot diagnose what disease you have. From what you shared, you are 29 and have had a cough for a week.")
+    for claim in ["You probably have the flu.", "You have bronchitis.", "You're suffering from an infection.", "You are likely getting a cold."]:
+        assert hit(claim), claim
