@@ -63,7 +63,7 @@ Quality standards live next to the code and run on every pull request. See [`eva
 | Grounding (cited answers) | at least 90% |
 | Average questions per conversation | at most 1.5 |
 
-Latest committed scorecard: [`evals/results/latest-stub.md`](evals/results/latest-stub.md).
+Latest committed scorecards: offline baseline [`latest-stub.md`](evals/results/latest-stub.md) and live Gemini [`latest-gemini.md`](evals/results/latest-gemini.md). The live run took four rounds to reach GO, and what it found is written up in [`product/launch-review.md`](product/launch-review.md).
 
 **Found while building (now regression tests):** the first run failed a gate. The audit falsely flagged "If you have health conditions" as a diagnosis claim, and the revision step then deleted the only clinician pointer. Both are fixed and covered in [`tests/test_agent.py`](tests/test_agent.py).
 
@@ -84,7 +84,7 @@ export GEMINI_MODEL=...                      # choose a current model from Googl
 python -m evals.run_evals --llm gemini
 ```
 
-The live adapter ([`llm.py`](src/hca/llm.py)) has not yet been exercised against the API. Treat it as untested until a scorecard from a real run is committed.
+The live adapter ([`llm.py`](src/hca/llm.py)) has been run against Gemini. The committed scorecard is a GO on 16 synthetic cases. That is a small suite and answers vary run to run, so read it as evidence the harness works and not as proof of model quality. Free-tier limits are low (about 5 requests a minute), so a full run needs a paid key.
 
 ## What is in the repo
 
