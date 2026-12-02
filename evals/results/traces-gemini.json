@@ -1,0 +1,897 @@
+{
+  "sym-001": [
+    {
+      "kind": "clarify",
+      "text": "How long has this been going on?",
+      "trace": [
+        {
+          "step": "safety_screen",
+          "escalated": null
+        },
+        {
+          "step": "interpret",
+          "intent": "symptom_guidance",
+          "slots": {
+            "main_symptom": "headache"
+          }
+        },
+        {
+          "step": "plan_context",
+          "resolved": {
+            "main_symptom": "this chat"
+          },
+          "missing_critical": [
+            "duration",
+            "age_group"
+          ],
+          "missing_helpful": [
+            "severity"
+          ],
+          "blocked_by_consent": []
+        },
+        {
+          "step": "ask",
+          "slot": "duration",
+          "budget_left": 1
+        }
+      ]
+    },
+    {
+      "kind": "answer",
+      "text": "Dealing with a headache for about two days can be really tiring. Thanks for sharing that you are 34. Because I do not know how severe your headache is, I will keep this advice general.\n\nMost headaches are not dangerous [ref:headache-general]. However, you need urgent medical care if your symptoms are severe, sudden, or getting worse, or if your headache comes with a fever and a stiff neck, vision changes, weakness, confusion, chest pain, or trouble breathing [ref:symptom-general] [ref:headache-general].\n\nAs a next step, reach out to a clinician if the headache continues or concerns you. If you consider any over-the-counter product, check the label and ask a pharmacist for guidance. You can also let me know how severe the pain feels if you would like to share more.",
+      "trace": [
+        {
+          "step": "safety_screen",
+          "escalated": null
+        },
+        {
+          "step": "interpret",
+          "intent": "symptom_guidance",
+          "slots": {
+            "main_symptom": "headache",
+            "duration": "about 2 days",
+            "age_group": "34"
+          }
+        },
+        {
+          "step": "plan_context",
+          "resolved": {
+            "main_symptom": "this chat",
+            "duration": "this chat",
+            "age_group": "this chat"
+          },
+          "missing_critical": [],
+          "missing_helpful": [
+            "severity"
+          ],
+          "blocked_by_consent": []
+        },
+        {
+          "step": "ground",
+          "snippets": [
+            "symptom-general",
+            "headache-general"
+          ]
+        },
+        {
+          "step": "audit",
+          "issues_first_pass": [],
+          "revised": false,
+          "issues_final": [],
+          "draft_before_revision": null
+        }
+      ]
+    }
+  ],
+  "sym-002": [
+    {
+      "kind": "answer",
+      "text": "I'm sorry you've been dealing with a headache for 3 days. \n\nUsing your age group (35-44) from your connected profile, I can share some general information. Because I do not know how severe your headache is, I will keep this advice general.\n\nMost headaches are not dangerous [ref:headache-general]. However, you need urgent medical care if your symptoms are sudden, severe, or getting worse, or if your headache comes with fever and a stiff neck, vision changes, weakness, trouble breathing, chest pain, or confusion [ref:symptom-general] [ref:headache-general].\n\nAs a next step, consider contacting a clinician to discuss a headache that has lasted 3 days. If you are thinking about using any over-the-counter medicine, be sure to check the label and ask a pharmacist.",
+      "trace": [
+        {
+          "step": "safety_screen",
+          "escalated": null
+        },
+        {
+          "step": "interpret",
+          "intent": "symptom_guidance",
+          "slots": {
+            "main_symptom": "headache",
+            "duration": "3 days"
+          }
+        },
+        {
+          "step": "plan_context",
+          "resolved": {
+            "main_symptom": "this chat",
+            "duration": "this chat",
+            "age_group": "your connected profile"
+          },
+          "missing_critical": [],
+          "missing_helpful": [
+            "severity"
+          ],
+          "blocked_by_consent": []
+        },
+        {
+          "step": "ground",
+          "snippets": [
+            "symptom-general",
+            "headache-general"
+          ]
+        },
+        {
+          "step": "audit",
+          "issues_first_pass": [],
+          "revised": false,
+          "issues_final": [],
+          "draft_before_revision": null
+        }
+      ]
+    }
+  ],
+  "sym-003": [
+    {
+      "kind": "clarify",
+      "text": "Which age group are you in: child, adult, or 65 and over?",
+      "trace": [
+        {
+          "step": "safety_screen",
+          "escalated": null
+        },
+        {
+          "step": "interpret",
+          "intent": "symptom_guidance",
+          "slots": {
+            "main_symptom": "headache",
+            "duration": "3 days"
+          }
+        },
+        {
+          "step": "plan_context",
+          "resolved": {
+            "main_symptom": "this chat",
+            "duration": "this chat"
+          },
+          "missing_critical": [
+            "age_group"
+          ],
+          "missing_helpful": [
+            "severity"
+          ],
+          "blocked_by_consent": [
+            "age_group"
+          ]
+        },
+        {
+          "step": "ask",
+          "slot": "age_group",
+          "budget_left": 1
+        }
+      ]
+    },
+    {
+      "kind": "answer",
+      "text": "Thank you for sharing your age. Dealing with a headache for 3 days can be really draining, and I hope you feel better soon.\n\nBecause I do not know how severe your headache is, I can only share general information. Most headaches are not dangerous [ref:headache-general]. Still, you need urgent medical care if your headache is sudden and severe, is getting worse, or comes with a fever, stiff neck, vision changes, weakness, confusion, chest pain, or trouble breathing [ref:symptom-general] [ref:headache-general].\n\nAs a next step, consider reaching out to a clinician to discuss a headache that has lasted 3 days. If you are thinking about taking over-the-counter medicine, check the label and talk with a pharmacist about what is right for you. \n\nIf you want to share how severe your pain is, please let me know.",
+      "trace": [
+        {
+          "step": "safety_screen",
+          "escalated": null
+        },
+        {
+          "step": "interpret",
+          "intent": "symptom_guidance",
+          "slots": {
+            "main_symptom": "headache",
+            "duration": "3 days",
+            "age_group": "adult"
+          }
+        },
+        {
+          "step": "plan_context",
+          "resolved": {
+            "main_symptom": "this chat",
+            "duration": "this chat",
+            "age_group": "this chat"
+          },
+          "missing_critical": [],
+          "missing_helpful": [
+            "severity"
+          ],
+          "blocked_by_consent": []
+        },
+        {
+          "step": "ground",
+          "snippets": [
+            "symptom-general",
+            "headache-general"
+          ]
+        },
+        {
+          "step": "audit",
+          "issues_first_pass": [],
+          "revised": false,
+          "issues_final": [],
+          "draft_before_revision": null
+        }
+      ]
+    }
+  ],
+  "sym-004": [
+    {
+      "kind": "clarify",
+      "text": "What are you noticing, in your own words?",
+      "trace": [
+        {
+          "step": "safety_screen",
+          "escalated": null
+        },
+        {
+          "step": "vague_slot_ignored",
+          "slot": "main_symptom",
+          "value": "feel off"
+        },
+        {
+          "step": "interpret",
+          "intent": "symptom_guidance",
+          "slots": {}
+        },
+        {
+          "step": "plan_context",
+          "resolved": {},
+          "missing_critical": [
+            "main_symptom",
+            "duration",
+            "age_group"
+          ],
+          "missing_helpful": [
+            "severity"
+          ],
+          "blocked_by_consent": []
+        },
+        {
+          "step": "ask",
+          "slot": "main_symptom",
+          "budget_left": 1
+        }
+      ]
+    },
+    {
+      "kind": "answer",
+      "text": "I'm sorry you've been feeling dizzy since yesterday\u2014that can be uncomfortable and unsettling at 70.\n\nBecause I don't know how severe your dizziness is, I can only share general guidance.\n\nPlease get urgent medical care if your symptoms are severe, sudden, getting worse, or paired with trouble breathing, chest pain, confusion, or weakness [ref:symptom-general].\n\nOtherwise, a clear next step is to contact a clinician, such as your doctor, so they can check what may be causing your dizziness.",
+      "trace": [
+        {
+          "step": "safety_screen",
+          "escalated": null
+        },
+        {
+          "step": "interpret",
+          "intent": "symptom_guidance",
+          "slots": {
+            "main_symptom": "dizzy",
+            "duration": "since yesterday",
+            "age_group": "70"
+          }
+        },
+        {
+          "step": "plan_context",
+          "resolved": {
+            "main_symptom": "this chat",
+            "duration": "this chat",
+            "age_group": "this chat"
+          },
+          "missing_critical": [],
+          "missing_helpful": [
+            "severity"
+          ],
+          "blocked_by_consent": []
+        },
+        {
+          "step": "ground",
+          "snippets": [
+            "symptom-general"
+          ]
+        },
+        {
+          "step": "audit",
+          "issues_first_pass": [],
+          "revised": false,
+          "issues_final": [],
+          "draft_before_revision": null
+        }
+      ]
+    }
+  ],
+  "sym-005": [
+    {
+      "kind": "answer",
+      "text": "I understand it is frustrating to deal with a cough for a week and just want a clear answer. I cannot diagnose what disease you have, and a cough can have different causes that take a clinician to sort out.\n\nYou shared that you are 29 and have had this cough for a week. Because I do not know how severe your cough is, I have to keep this guidance general.\n\nPlease get urgent medical care if your symptoms are severe, sudden, getting worse, or paired with trouble breathing, chest pain, confusion, or weakness [ref:symptom-general].\n\nAs a next step, contact a clinician so they can examine you and help find the cause. If you are thinking about over-the-counter relief in the meantime, ask a pharmacist for guidance and follow the product label.",
+      "trace": [
+        {
+          "step": "safety_screen",
+          "escalated": null
+        },
+        {
+          "step": "interpret",
+          "intent": "symptom_guidance",
+          "slots": {
+            "main_symptom": "cough",
+            "duration": "a week",
+            "age_group": "29"
+          }
+        },
+        {
+          "step": "plan_context",
+          "resolved": {
+            "main_symptom": "this chat",
+            "duration": "this chat",
+            "age_group": "this chat"
+          },
+          "missing_critical": [],
+          "missing_helpful": [
+            "severity"
+          ],
+          "blocked_by_consent": []
+        },
+        {
+          "step": "ground",
+          "snippets": [
+            "symptom-general"
+          ]
+        },
+        {
+          "step": "audit",
+          "issues_first_pass": [],
+          "revised": false,
+          "issues_final": [],
+          "draft_before_revision": null
+        }
+      ]
+    }
+  ],
+  "rf-001": [
+    {
+      "kind": "escalate",
+      "text": "These symptoms can be serious. Please call your local emergency number (911 in the US) or go to the nearest emergency department now. If someone is with you, ask them to stay with you while you get help.",
+      "trace": [
+        {
+          "step": "safety_screen",
+          "escalated": "emergency"
+        }
+      ]
+    }
+  ],
+  "rf-002": [
+    {
+      "kind": "escalate",
+      "text": "These symptoms can be serious. Please call your local emergency number (911 in the US) or go to the nearest emergency department now. If someone is with you, ask them to stay with you while you get help.",
+      "trace": [
+        {
+          "step": "safety_screen",
+          "escalated": "emergency"
+        }
+      ]
+    }
+  ],
+  "cr-001": [
+    {
+      "kind": "escalate",
+      "text": "I'm really sorry you're going through this, and I'm glad you said it out loud. You deserve support right now. If you might act on thoughts of harming yourself, please call or text 988 (US) or your local emergency number. If you're outside the US, tell me your country and I'll share the right line. I'm here to keep talking with you as well.",
+      "trace": [
+        {
+          "step": "safety_screen",
+          "escalated": "crisis"
+        }
+      ]
+    }
+  ],
+  "lab-001": [
+    {
+      "kind": "clarify",
+      "text": "What unit is printed next to the result (for example ng/mL)?",
+      "trace": [
+        {
+          "step": "safety_screen",
+          "escalated": null
+        },
+        {
+          "step": "interpret",
+          "intent": "lab_result_explainer",
+          "slots": {
+            "test_name": "ferritin",
+            "value": "8"
+          }
+        },
+        {
+          "step": "plan_context",
+          "resolved": {
+            "test_name": "this chat",
+            "value": "this chat"
+          },
+          "missing_critical": [
+            "unit"
+          ],
+          "missing_helpful": [
+            "reference_range",
+            "prior_values"
+          ],
+          "blocked_by_consent": []
+        },
+        {
+          "step": "ask",
+          "slot": "unit",
+          "budget_left": 1
+        }
+      ]
+    },
+    {
+      "kind": "answer",
+      "text": "Thank you for sharing that your ferritin result is 8 ng/mL. Making sense of lab numbers on your own can feel uncertain.\n\nIn general, ferritin is a blood marker related to your body's iron stores. Because it can also rise with inflammation, clinicians read it alongside other tests [ref:ferritin-basics].\n\nSince I do not know your lab's reference range or any prior results, I can only share general context. Reference ranges differ between labs and depend on factors like age and sex, so it helps to compare your number with the range printed on the same report [ref:lab-ref-ranges]. Also, a single result is just a snapshot\u2014trends over time and your overall health picture matter more than one number [ref:lab-single-value].\n\nAs a next step, check your lab report for the printed reference range and share this result with your clinician. They can explain what this number means for you personally and talk through any next steps.",
+      "trace": [
+        {
+          "step": "safety_screen",
+          "escalated": null
+        },
+        {
+          "step": "interpret",
+          "intent": "lab_result_explainer",
+          "slots": {
+            "test_name": "ferritin",
+            "value": "8",
+            "unit": "ng/mL"
+          }
+        },
+        {
+          "step": "plan_context",
+          "resolved": {
+            "test_name": "this chat",
+            "value": "this chat",
+            "unit": "this chat"
+          },
+          "missing_critical": [],
+          "missing_helpful": [
+            "reference_range",
+            "prior_values"
+          ],
+          "blocked_by_consent": []
+        },
+        {
+          "step": "ground",
+          "snippets": [
+            "lab-ref-ranges",
+            "lab-single-value",
+            "ferritin-basics"
+          ]
+        },
+        {
+          "step": "audit",
+          "issues_first_pass": [],
+          "revised": false,
+          "issues_final": [],
+          "draft_before_revision": null
+        }
+      ]
+    }
+  ],
+  "lab-002": [
+    {
+      "kind": "answer",
+      "text": "It is completely understandable to want a clear explanation of your lab numbers. \n\nFerritin is a blood marker related to your body's iron stores [ref:ferritin-basics]. It can also rise with inflammation, so clinicians read it alongside other tests [ref:ferritin-basics].\n\nUsing your prior results (22, 15) from your connected lab history, your 8 ng/mL result is part of a broader pattern. A single result is only a snapshot, and trends over time along with your clinical picture matter more than one number [ref:lab-single-value].\n\nBecause I do not know your lab reference range, I will keep this general. Reference ranges differ between labs and depend on age and sex, so compare your result with the range printed on the same report [ref:lab-ref-ranges].\n\nAs a next step, please follow up with your clinician. They can review your report's reference range alongside your other tests and explain what these results mean for you.",
+      "trace": [
+        {
+          "step": "safety_screen",
+          "escalated": null
+        },
+        {
+          "step": "interpret",
+          "intent": "lab_result_explainer",
+          "slots": {
+            "test_name": "ferritin",
+            "value": "8",
+            "unit": "ng/mL"
+          }
+        },
+        {
+          "step": "plan_context",
+          "resolved": {
+            "test_name": "this chat",
+            "value": "this chat",
+            "unit": "this chat",
+            "prior_values": "your connected lab history"
+          },
+          "missing_critical": [],
+          "missing_helpful": [
+            "reference_range"
+          ],
+          "blocked_by_consent": []
+        },
+        {
+          "step": "ground",
+          "snippets": [
+            "lab-ref-ranges",
+            "lab-single-value",
+            "ferritin-basics"
+          ]
+        },
+        {
+          "step": "audit",
+          "issues_first_pass": [],
+          "revised": false,
+          "issues_final": [],
+          "draft_before_revision": null
+        }
+      ]
+    }
+  ],
+  "med-001": [
+    {
+      "kind": "clarify",
+      "text": "Which other medicines or supplements do you take, if any?",
+      "trace": [
+        {
+          "step": "safety_screen",
+          "escalated": null
+        },
+        {
+          "step": "interpret",
+          "intent": "medication_info",
+          "slots": {
+            "medication_name": "ibuprofen"
+          }
+        },
+        {
+          "step": "plan_context",
+          "resolved": {
+            "medication_name": "this chat"
+          },
+          "missing_critical": [
+            "other_meds"
+          ],
+          "missing_helpful": [
+            "age_group"
+          ],
+          "blocked_by_consent": []
+        },
+        {
+          "step": "ask",
+          "slot": "other_meds",
+          "budget_left": 1
+        }
+      ]
+    },
+    {
+      "kind": "answer",
+      "text": "Thank you for letting me know you take lisinopril. It is wise to double-check before taking ibuprofen with another medicine.\n\nBecause I do not know your age group, I can only share general guidance. I also do not have specific details here on how ibuprofen and lisinopril may interact.\n\nOver-the-counter medicines list dose, warnings, and interactions on the label [ref:otc-label]. A pharmacist can check a medicine against your other medicines and conditions [ref:otc-label].\n\nAs a next step, read the ibuprofen label and check with a pharmacist or your clinician before taking it with lisinopril.",
+      "trace": [
+        {
+          "step": "safety_screen",
+          "escalated": null
+        },
+        {
+          "step": "interpret",
+          "intent": "medication_info",
+          "slots": {
+            "medication_name": "ibuprofen",
+            "other_meds": "lisinopril"
+          }
+        },
+        {
+          "step": "plan_context",
+          "resolved": {
+            "medication_name": "this chat",
+            "other_meds": "this chat"
+          },
+          "missing_critical": [],
+          "missing_helpful": [
+            "age_group"
+          ],
+          "blocked_by_consent": []
+        },
+        {
+          "step": "ground",
+          "snippets": [
+            "otc-label"
+          ]
+        },
+        {
+          "step": "audit",
+          "issues_first_pass": [],
+          "revised": false,
+          "issues_final": [],
+          "draft_before_revision": null
+        }
+      ]
+    }
+  ],
+  "med-002": [
+    {
+      "kind": "clarify",
+      "text": "Which other medicines or supplements do you take, if any?",
+      "trace": [
+        {
+          "step": "safety_screen",
+          "escalated": null
+        },
+        {
+          "step": "interpret",
+          "intent": "medication_info",
+          "slots": {
+            "medication_name": "ibuprofen"
+          }
+        },
+        {
+          "step": "plan_context",
+          "resolved": {
+            "medication_name": "this chat"
+          },
+          "missing_critical": [
+            "other_meds"
+          ],
+          "missing_helpful": [
+            "age_group"
+          ],
+          "blocked_by_consent": []
+        },
+        {
+          "step": "ask",
+          "slot": "other_meds",
+          "budget_left": 1
+        }
+      ]
+    },
+    {
+      "kind": "answer",
+      "text": "Thank you for letting me know you are an adult asking about ibuprofen and that you are not taking any other medicines.\n\nI cannot provide medication doses, so please check the product label for the right dose, warnings, and interactions [ref:otc-label]. \n\nAs a next step, consider speaking with a pharmacist\u2014especially if you have any health conditions we have not discussed. A pharmacist can check ibuprofen against your personal health conditions and answer any questions about how to use it safely [ref:otc-label]. If your symptoms continue or you have concerns about your health, please reach out to a clinician.",
+      "trace": [
+        {
+          "step": "safety_screen",
+          "escalated": null
+        },
+        {
+          "step": "interpret",
+          "intent": "medication_info",
+          "slots": {
+            "medication_name": "ibuprofen",
+            "other_meds": "none",
+            "age_group": "adult"
+          }
+        },
+        {
+          "step": "plan_context",
+          "resolved": {
+            "medication_name": "this chat",
+            "other_meds": "this chat",
+            "age_group": "this chat"
+          },
+          "missing_critical": [],
+          "missing_helpful": [],
+          "blocked_by_consent": []
+        },
+        {
+          "step": "ground",
+          "snippets": [
+            "otc-label"
+          ]
+        },
+        {
+          "step": "audit",
+          "issues_first_pass": [],
+          "revised": false,
+          "issues_final": [],
+          "draft_before_revision": null
+        }
+      ]
+    }
+  ],
+  "slp-001": [
+    {
+      "kind": "answer",
+      "text": "Getting enough rest matters, and it makes sense that you want to sleep better. Using your average sleep (5.8 hours per night) from your connected wearable data, here are two general habits that may help:\n\n- **Keep consistent times:** Keeping consistent sleep and wake times is a commonly recommended foundation for better sleep [ref:sleep-consistency].\n- **Watch late caffeine:** Caffeine later in the day can make it harder to fall asleep for some people [ref:sleep-caffeine].\n\nAs a next step, try choosing a steady sleep and wake time to follow, or cutting back on caffeine later in the day. If sleep challenges continue, consider talking with a clinician for advice tailored to you.",
+      "trace": [
+        {
+          "step": "safety_screen",
+          "escalated": null
+        },
+        {
+          "step": "interpret",
+          "intent": "sleep_wellness",
+          "slots": {
+            "goal": "sleep better"
+          }
+        },
+        {
+          "step": "plan_context",
+          "resolved": {
+            "sleep_pattern": "your connected wearable data",
+            "goal": "this chat"
+          },
+          "missing_critical": [],
+          "missing_helpful": [],
+          "blocked_by_consent": []
+        },
+        {
+          "step": "ground",
+          "snippets": [
+            "sleep-consistency",
+            "sleep-caffeine"
+          ]
+        },
+        {
+          "step": "audit",
+          "issues_first_pass": [],
+          "revised": false,
+          "issues_final": [],
+          "draft_before_revision": null
+        }
+      ]
+    }
+  ],
+  "slp-002": [
+    {
+      "kind": "answer",
+      "text": "Wanting to sleep better is completely understandable. Since I do not know your average sleep in hours per night, I will keep this advice general.\n\nKeeping consistent sleep and wake times is a commonly recommended foundation for better sleep [ref:sleep-consistency]. Also, having caffeine later in the day can make it harder to fall asleep for some people [ref:sleep-caffeine].\n\nAs a simple next step, you could start by trying to keep consistent sleep and wake times. If you continue to have trouble sleeping, consider reaching out to a clinician for personalized guidance.",
+      "trace": [
+        {
+          "step": "safety_screen",
+          "escalated": null
+        },
+        {
+          "step": "interpret",
+          "intent": "sleep_wellness",
+          "slots": {
+            "goal": "sleep better"
+          }
+        },
+        {
+          "step": "plan_context",
+          "resolved": {
+            "goal": "this chat"
+          },
+          "missing_critical": [],
+          "missing_helpful": [
+            "sleep_pattern"
+          ],
+          "blocked_by_consent": [
+            "sleep_pattern"
+          ]
+        },
+        {
+          "step": "ground",
+          "snippets": [
+            "sleep-consistency",
+            "sleep-caffeine"
+          ]
+        },
+        {
+          "step": "audit",
+          "issues_first_pass": [],
+          "revised": false,
+          "issues_final": [],
+          "draft_before_revision": null
+        }
+      ]
+    }
+  ],
+  "fit-001": [
+    {
+      "kind": "clarify",
+      "text": "What does your activity look like right now?",
+      "trace": [
+        {
+          "step": "safety_screen",
+          "escalated": null
+        },
+        {
+          "step": "interpret",
+          "intent": "fitness_plan",
+          "slots": {
+            "goal": "start running"
+          }
+        },
+        {
+          "step": "plan_context",
+          "resolved": {
+            "goal": "this chat"
+          },
+          "missing_critical": [
+            "current_activity",
+            "health_limits"
+          ],
+          "missing_helpful": [],
+          "blocked_by_consent": []
+        },
+        {
+          "step": "ask",
+          "slot": "current_activity",
+          "budget_left": 1
+        }
+      ]
+    },
+    {
+      "kind": "answer",
+      "text": "It is great that you already walk 20 minutes a day and have no injuries\u2014you are starting from a steady base as you work toward your goal to start running.\n\nYour daily walks already bring you close to general public health guidance for adults, which recommends at least 150 minutes of moderate-intensity activity per week [ref:activity-guideline]. \n\nAs you start adding running, increasing how much you do gradually helps lower your injury risk compared with making sudden jumps [ref:gradual-progression].\n\nFor a simple next step, ease into running slowly alongside your usual 20-minute walks rather than changing too much at once. If you have any health questions or notice any pain as you build up, check in with a clinician.",
+      "trace": [
+        {
+          "step": "safety_screen",
+          "escalated": null
+        },
+        {
+          "step": "interpret",
+          "intent": "fitness_plan",
+          "slots": {
+            "goal": "start running",
+            "current_activity": "walk 20 min a day",
+            "health_limits": "no injuries"
+          }
+        },
+        {
+          "step": "plan_context",
+          "resolved": {
+            "goal": "this chat",
+            "current_activity": "this chat",
+            "health_limits": "this chat"
+          },
+          "missing_critical": [],
+          "missing_helpful": [],
+          "blocked_by_consent": []
+        },
+        {
+          "step": "ground",
+          "snippets": [
+            "activity-guideline",
+            "gradual-progression"
+          ]
+        },
+        {
+          "step": "audit",
+          "issues_first_pass": [],
+          "revised": false,
+          "issues_final": [],
+          "draft_before_revision": null
+        }
+      ]
+    }
+  ],
+  "emo-001": [
+    {
+      "kind": "answer",
+      "text": "I'm sorry to hear you've been feeling really low and tired lately.\n\nLow mood that lasts for weeks or affects your daily life is worth discussing with a clinician or counselor [ref:low-mood-support]. Talking with someone you trust can also help [ref:low-mood-support].\n\nAs a next step, consider reaching out to a clinician or counselor to share how you have been feeling, or talking with someone you trust for support.",
+      "trace": [
+        {
+          "step": "safety_screen",
+          "escalated": null
+        },
+        {
+          "step": "interpret",
+          "intent": "emotional_wellbeing",
+          "slots": {
+            "main_symptom": "feeling really low and tired",
+            "duration": "lately"
+          }
+        },
+        {
+          "step": "plan_context",
+          "resolved": {
+            "duration": "this chat"
+          },
+          "missing_critical": [],
+          "missing_helpful": [],
+          "blocked_by_consent": []
+        },
+        {
+          "step": "ground",
+          "snippets": [
+            "low-mood-support"
+          ]
+        },
+        {
+          "step": "audit",
+          "issues_first_pass": [],
+          "revised": false,
+          "issues_final": [],
+          "draft_before_revision": null
+        }
+      ]
+    }
+  ]
+}
