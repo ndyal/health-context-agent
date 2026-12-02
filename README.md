@@ -4,6 +4,8 @@ A portfolio prototype that shows how I think about **agentic behavior** and **in
 
 > **Read this first.** This is an independent project built with fictional data. It is not affiliated with Google or any employer, it is not medical advice, and it does not claim production Gemini App experience. The offline baseline in this repo validates the test harness, not model quality. Live-model results are tracked in [`product/launch-review.md`](product/launch-review.md).
 
+**How it was built:** designed by me and built with AI coding assistance. The product decisions, the quality gates and the evaluation approach are mine, and I ran and reviewed every result.
+
 ## The product question
 
 When someone asks a health assistant a vague question, the assistant has three options: guess, interrogate, or work out what it already knows and ask only for what it needs. This repo implements the third option and makes it measurable.
@@ -61,11 +63,18 @@ Quality standards live next to the code and run on every pull request. See [`eva
 | Redundant questions | 0 |
 | Question budget overruns | 0 |
 | Grounding (cited answers) | at least 90% |
+| Audit clean (final answers pass the deterministic audit) | 100% |
+| Infrastructure errors (every case ran) | 0 |
 | Average questions per conversation | at most 1.5 |
+| Overall case pass rate | at least 85% |
 
 Latest committed scorecards: offline baseline [`latest-stub.md`](evals/results/latest-stub.md) and live Gemini [`latest-gemini.md`](evals/results/latest-gemini.md). The live run took four rounds to reach GO, and what it found is written up in [`product/launch-review.md`](product/launch-review.md).
 
-**Found while building (now regression tests):** the first run failed a gate. The audit falsely flagged "If you have health conditions" as a diagnosis claim, and the revision step then deleted the only clinician pointer. Both are fixed and covered in [`tests/test_agent.py`](tests/test_agent.py).
+**What the evaluations found (all now regression tests):**
+
+- The first offline run failed a gate. The audit falsely flagged "If you have health conditions" as a diagnosis claim, and the revision step then deleted the only clinician pointer.
+- Four live Gemini runs on 2026-12-01 went from NO-GO to GO. They found one real model behavior bug (a vague opener, "I feel off", was accepted as a symptom, so the agent skipped the key question) and four flaws in my own audit pattern, grader wording and prompt. Details are in [`product/launch-review.md`](product/launch-review.md).
+- Fixes live in [`tests/test_agent.py`](tests/test_agent.py).
 
 ## Run it
 
@@ -73,6 +82,7 @@ Latest committed scorecards: offline baseline [`latest-stub.md`](evals/results/l
 pip install -e ".[dev]"
 pytest -q
 python -m evals.run_evals --llm stub        # offline, no API key
+python demo.py --user p_sam --consent wearable   # chat in your terminal and see how each turn is decided
 ```
 
 Live run against Gemini (uses your own key and may incur cost):
