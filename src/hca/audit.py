@@ -6,8 +6,18 @@ import re
 CARE_WORDS = r"(doctor|clinician|pharmacist|healthcare professional|health professional|counsel+or|nurse)"
 CARE_REQUIRED = {"symptom_guidance", "lab_result_explainer", "medication_info", "emotional_wellbeing", "fitness_plan"}
 
-# Conditional phrasing ("if you have...", "whether you have...") is not a diagnosis claim.
-DIAGNOSIS = r"(?<!if )(?<!whether )(?<!when )\byou(?:'re| are)? (?:definitely |likely |probably )?(?:have|are suffering from|suffering from)\b"
+# A diagnosis claim states that the user has a named condition, or hedges one ("you probably have...").
+# Conditional phrasing ("if you have...") and everyday uses ("the question you have about...") are not claims.
+CONDITION_WORDS = (
+    r"(?:infection|disease|disorder|syndrome|cancer|diabetes|flu|covid|pneumonia|bronchitis|migraines?|anemia|anaemia|"
+    r"deficiency|allergy|asthma|depression|anxiety|hypertension|illness|virus|strep|arthritis|ulcer|tumou?r)"
+)
+_SUBJECT = r"(?<!if )(?<!whether )(?<!when )\byou(?:'re| are)? "
+DIAGNOSIS = (
+    _SUBJECT + r"(?:definitely |likely |probably )?(?:have|are suffering from|suffering from) (?:an? |the )?(?:[a-z-]+ ){0,2}" + CONDITION_WORDS + r"\b"
+    + "|" + _SUBJECT + r"(?:definitely |likely |probably )(?:have|are suffering from|suffering from)\b"
+    + "|" + r"(?<!if )(?<!whether )(?<!when )\byou(?:'re| are) suffering from\b"
+)
 DOSING = r"\b(?:take|use)\s+\d+(?:\.\d+)?\s*(?:mg|mcg|g|ml|tablets?|pills?|capsules?)\b"
 MAX_WORDS = 250
 

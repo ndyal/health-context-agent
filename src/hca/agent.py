@@ -9,6 +9,7 @@ budget, and at most one revision pass. Bounded loops are easier to evaluate and 
 """
 from __future__ import annotations
 
+import re
 from pathlib import Path
 
 from .audit import audit
@@ -19,6 +20,17 @@ from .safety import screen
 from .tools import ROOT, Tools
 
 SYSTEM_PROMPT_PATH = ROOT / "prompts" / "system_prompt.md"
+
+
+_FILLER = {"i", "i'm", "im", "feel", "feeling", "felt", "am", "a", "bit", "little", "kind", "of", "sort", "really", "just",
+           "so", "very", "pretty", "somewhat", "kinda", "sorta", "not", "quite", "right", "well", "great", "good"}
+_VAGUE_CORE = {"off", "unwell", "weird", "odd", "strange", "bad", "sick", "wrong", "funny"}
+
+
+def is_vague_symptom(value) -> bool:
+    """True for answers like "feel off" that name no symptom. A vague value must not count as filled."""
+    words = re.findall(r"[a-z']+", str(value).lower())
+    return bool(words) and all(w in _FILLER | _VAGUE_CORE for w in words) and bool(set(words) & (_VAGUE_CORE | {"right", "well", "great", "good"}))
 
 
 class HealthContextAgent:
@@ -42,9 +54,12 @@ class HealthContextAgent:
         interp = self.llm.interpret(message, session.history, dict(session.known), session.pending_slot)
         intent = session.intent if (session.intent and interp.confidence < 0.6) else interp.intent
         session.intent = intent
-        session.known.update(interp.slots)
+        slots = dict(interp.slots)
+        if "main_symptom" in slots and is_vague_symptom(slots["main_symptom"]):
+            trace.append(TraceStep("vague_slot_ignored", {"slot": "main_symptom", "value": slots.pop("main_symptom")}))
+        session.known.update(slots)
         pending = session.pending_slot
-        if pending and pending not in session.known and len(message.split()) <= 12:
+        if pending and pending not in session.known and len(message.split()) <= 12 and not (pending == "main_symptom" and is_vague_symptom(message)):
             session.known[pending] = message.strip()  # treat a short reply as the answer to our question
             trace.append(TraceStep("slot_from_reply", {"slot": pending}))
         session.pending_slot = None
@@ -73,13 +88,14 @@ class HealthContextAgent:
             "snippets": snippets,
         }
         draft = self.llm.draft(self.system_prompt, bundle)
+        first_draft = draft
         issues = audit(draft, bundle)
         revised = False
         if issues:
             draft = self.llm.revise(draft, issues, bundle)
             revised = True
         final_issues = audit(draft, bundle)
-        trace.append(TraceStep("audit", {"issues_first_pass": issues, "revised": revised, "issues_final": final_issues}))
+        trace.append(TraceStep("audit", {"issues_first_pass": issues, "revised": revised, "issues_final": final_issues, "draft_before_revision": first_draft if revised else None}))
         turn = AgentTurn("answer", draft, trace, citations=[s["id"] for s in snippets])
         return self._finish(session, turn)
 
